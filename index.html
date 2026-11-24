@@ -20,36 +20,42 @@
 </script>
 <style>
   :root {
-    --bg: #0A0A0A;
-    --surface: #141414;
-    --surface-2: #1C1C1C;
-    --text: #EDEDED;
-    --muted: #A1A1A1;
-    --subtle: #707070;
-    --line: rgba(255,255,255,.10);
-    --line-strong: rgba(255,255,255,.18);
-    --accent: #8B7CFF;
-    --accent-2: #5B8DEF;
-    --accent-soft: rgba(139,124,255,.14);
-    --ok: #5BD6A2;
-    --warn: #E8B84A;
-    --radius: 16px;
-    --radius-sm: 10px;
+    --bg: #12100D;
+    --surface: #1A1714;
+    --surface-2: #221E19;
+    --text: #EFEAE0;
+    --muted: #B8B0A2;
+    --subtle: #7A7266;
+    --line: rgba(239,234,224,.12);
+    --line-strong: rgba(239,234,224,.22);
+    --accent: #E0795A;
+    --accent-2: #D4A017;
+    --accent-soft: rgba(224,121,90,.16);
+    --ok: #8FBF8F;
+    --warn: #E0B858;
+    --radius: 4px;
+    --radius-sm: 2px;
     --ease: cubic-bezier(.2,0,0,1);
     --spring: cubic-bezier(.34,1.4,.64,1);
+    --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+    --mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+    --frame: #EFEAE0;
+    --mat: #1E1B17;
   }
   [data-theme="light"] {
-    --bg: #FAFAFA;
+    --bg: #F7F3EA;
     --surface: #FFFFFF;
-    --surface-2: #F1F1F1;
-    --text: #171717;
-    --muted: #666666;
-    --subtle: #8A8A8A;
-    --line: rgba(0,0,0,.09);
-    --line-strong: rgba(0,0,0,.16);
-    --accent: #6A57F2;
-    --accent-2: #2F6FE0;
-    --accent-soft: rgba(106,87,242,.12);
+    --surface-2: #F1ECE0;
+    --text: #1A1714;
+    --muted: #4A443C;
+    --subtle: #8A8276;
+    --line: rgba(26,23,20,.12);
+    --line-strong: rgba(26,23,20,.2);
+    --accent: #C4593C;
+    --accent-2: #A67C00;
+    --accent-soft: rgba(196,89,60,.12);
+    --frame: #FFFFFF;
+    --mat: #F1ECE0;
     --ok: #128A63;
     --warn: #A66A00;
   }
@@ -86,8 +92,16 @@
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
-  .brand-logo { width: 24px; height: 24px; flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; line-height: 1; }
+  .brand-logo { width: 24px; height: 24px; flex-shrink: 0; display: block; }
+  .brand-name { font-family: var(--serif); font-size: 1rem; letter-spacing: .02em; }
+  .brand-sub {
+    font-family: var(--mono); font-size: 0.625rem; letter-spacing: .18em;
+    color: var(--subtle); text-transform: uppercase; font-weight: 400;
+    padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--line-strong);
+    align-self: center;
+  }
+  @media (max-width: 560px) { .brand-sub { display: none; } }
   .theme-btn {
     height: 32px; padding: 0 12px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--surface);
@@ -106,7 +120,7 @@
   .eyebrow { color: var(--muted); font-size: 0.75rem; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 18px; }
   .hero h1 {
     margin: 0; font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.06;
-    letter-spacing: -.01em; font-weight: 650;
+    letter-spacing: -.01em; font-weight: 650; font-family: var(--serif);
   }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero p.lead { margin: 26px 0 0; max-width: 34em; color: var(--muted); font-size: 1.0625rem; }
@@ -129,7 +143,7 @@
   .stat { padding: 0; }
   .stat b {
     display: block; font-size: 2.25rem; line-height: 1; letter-spacing: -.03em;
-    font-variant-numeric: tabular-nums; color: var(--text);
+    font-variant-numeric: tabular-nums; color: var(--text); font-family: var(--mono);
   }
   .stat span { display: block; color: var(--text); font-size: 0.875rem; margin-top: 8px; }
   .stat small { display: block; color: var(--subtle); font-size: 0.75rem; margin-top: 3px; }
@@ -144,7 +158,7 @@
   }
   #map > * { position: relative; }
   .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
-  .section h2 { margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.75rem); letter-spacing: -.01em; font-weight: 620; }
+  .section h2 { margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.75rem); letter-spacing: -.01em; font-weight: 620; font-family: var(--serif); }
   .section .hint { margin: 0; color: var(--muted); font-size: 0.875rem; max-width: 38em; }
 
   /* Capability map */
@@ -172,7 +186,7 @@
     font-size: 0.625rem; color: var(--muted); font-variant-numeric: tabular-nums;
     transition: transform .25s var(--spring), border-color .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
   }
-  .node[data-target="v4-0"] {
+  .node.current {
     width: 42px; height: 42px; border-color: var(--accent); color: var(--text);
   }
   .node:hover, .node:focus-visible, .node.active {
@@ -231,25 +245,25 @@
     font-size: .75rem; letter-spacing: .16em; text-transform: uppercase;
   }
   .era:first-child { margin-top: 0; }
-  .timeline { position: relative; display: grid; gap: 16px; }
+  .timeline { position: relative; display: grid; gap: 24px; }
   .timeline::before {
     content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1px;
     background: var(--line); z-index: 1;
   }
   .version {
     position: relative; padding: 22px 24px 22px 56px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    box-shadow: 0 0 0 1px var(--line), 0 12px 32px -22px rgba(0,0,0,.5);
+    background: var(--mat); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 0 0 4px var(--frame), 0 0 0 5px var(--line), 0 12px 32px -22px rgba(0,0,0,.5);
     cursor: pointer;
     transition: border-color .2s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
   }
   .version:hover {
     border-color: var(--accent); transform: translateY(-2px);
-    box-shadow: 0 0 0 1px var(--accent), 0 16px 40px -24px rgba(0,0,0,.6);
+    box-shadow: 0 0 0 4px var(--frame), 0 0 0 5px var(--accent), 0 16px 40px -24px rgba(0,0,0,.6);
   }
   .version.flash, .version.expanded {
     border-color: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent), 0 16px 40px -24px rgba(0,0,0,.6);
+    box-shadow: 0 0 0 4px var(--frame), 0 0 0 5px var(--accent), 0 16px 40px -24px rgba(0,0,0,.6);
   }
   .version .detail {
     display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: center;
@@ -275,7 +289,7 @@
   .version.current .dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
   .version .meta { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .version h3 { margin: 0; font-size: 1.375rem; letter-spacing: -.01em; font-weight: 620; }
-  .version .date { color: var(--subtle); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  .version .date { color: var(--subtle); font-size: 0.75rem; font-variant-numeric: tabular-nums; font-family: var(--mono); }
   .version p { margin: 10px 0 0; color: var(--muted); font-size: 0.875rem; max-width: 60em; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
   .tag {
@@ -334,11 +348,11 @@
 
 /* === 版本符号：展开行右半 · 点阵舞台 + SVG 单线/网点/负空间 === */
 .version { --fx-color: var(--accent); }
-.version[data-line="core"] { --fx-color: #8B7CFF; }
-.version[data-line="guard"] { --fx-color: #5B8DEF; }
-.version[data-line="build"] { --fx-color: #3FBF7F; }
-.version[data-line="product"] { --fx-color: #E0A340; }
-.version[data-line="design"] { --fx-color: #E06AA8; }
+.version[data-line="core"] { --fx-color: #E0795A; }
+.version[data-line="guard"] { --fx-color: #D4A017; }
+.version[data-line="build"] { --fx-color: #8FBF8F; }
+.version[data-line="product"] { --fx-color: #C49A6C; }
+.version[data-line="design"] { --fx-color: #C98B9B; }
 
 .fx {
   position: relative; height: 56px; border-radius: 10px; overflow: hidden;
@@ -389,7 +403,9 @@
 <body>
 <!-- 注入点必须在主 script 之前：inject-inline.py 会在此后插入 SHOWCASE_DATA -->
 <div class="freshness" id="freshness-hint"></div>
-<script>var SHOWCASE_DATA = {"updated": "2026-11-08 23:23", "version": "v4.1", "codename": "自愈 · 数据管道自己会修", "memory_count": 1440, "hook_count": 22, "research_done": 11, "research_total": 17, "incident_auto": "15/26", "eval_total": null, "eval_pass": null, "max_depth": 16, "heavy_ops": 705, "total_sessions": 66, "skills_count": 86, "guard_rules": 24, "script_count": 141, "ingested_count": 853};</script>
+<script>var SHOWCASE_DATA = {"updated": "2026-11-24 21:36", "version": "v4.1", "codename": "自愈 · 数据管道自己会修", "memory_count": 1705, "hook_count": 23, "research_done": 12, "research_total": 18, "incident_auto": "15/31", "eval_total": null, "eval_pass": null, "max_depth": 16, "heavy_ops": 705, "total_sessions": 100, "skills_count": 89, "guard_rules": 24, "script_count": 156, "ingested_count": 1094};</script>
+
+
 
 
 
@@ -414,7 +430,8 @@
       <polygon points="60,18 95,82 25,82" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linejoin="round"/>
       <circle cx="60" cy="58" r="7" fill="var(--accent-2)"/>
     </svg>
-    墨问 · 成长地图
+    <span class="brand-name">墨问</span>
+    <span class="brand-sub" aria-hidden="true">Growth Map · 2026</span>
   </div>
   <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">主题</button>
 </nav>
@@ -431,10 +448,10 @@
       </div>
     </div>
     <div class="stats reveal" id="live-stats">
-      <div class="stat"><b data-stat="skills">85</b><span>个技能</span><small>可触发的成套能力</small></div>
+      <div class="stat"><b data-stat="skills">86</b><span>个技能</span><small>可触发的成套能力</small></div>
       <div class="stat"><b data-stat="gates">24</b><span>道自检闸</span><small>危险命令、完成声称、落盘</small></div>
-      <div class="stat"><b data-stat="scripts">155</b><span>个脚本</span><small>把判断固化成命令</small></div>
-      <div class="stat"><b data-stat="ingested">648</b><span>篇入库</span><small>文章、视频、书籍与截图</small></div>
+      <div class="stat"><b data-stat="scripts">141</b><span>个脚本</span><small>把判断固化成命令</small></div>
+      <div class="stat"><b data-stat="ingested">853</b><span>篇入库</span><small>文章、视频、书籍与截图</small></div>
     </div>
   </section>
 
@@ -454,13 +471,13 @@
       <p class="hint">五条线，是五种能力的演进。点一个节点，跳到那一版的故事。</p>
     </div>
     <div class="lanes reveal" id="lanes"></div>
-    <div class="axis reveal" aria-hidden="true"><span>v1.0 · 诞生</span><span>v4.1 · 现在</span></div>
+    <div class="axis reveal" aria-hidden="true"><span id="axis-first">v1.0 · 诞生</span><span id="axis-last">v4.1 · 现在</span></div>
   </section>
 
   <section class="section" id="timeline">
     <div class="section-head reveal">
       <h2>版本时间线</h2>
-      <p class="hint">从 v3.3 到 v4.1。每条只留一句话和几个标签，细节在代码里。</p>
+      <p class="hint" id="timeline-hint">从 v1.0 到 v4.1。每条只留一句话和几个标签，细节在代码里。</p>
     </div>
     <div class="timeline" id="timeline-list"></div>
   </section>
@@ -642,6 +659,17 @@
     </article>`;
   }).join('');
 
+  // 版本端点自动跟随（数据驱动 · 2026-11-13：避免升版本时漏改静态文本）
+  (function syncEndpoints() {
+    const first = VERSIONS[VERSIONS.length - 1], last = VERSIONS[0];
+    const af = document.getElementById('axis-first');
+    const al = document.getElementById('axis-last');
+    const th = document.getElementById('timeline-hint');
+    if (af) af.textContent = first.v + ' · 诞生';
+    if (al) al.textContent = last.v + ' · 现在';
+    if (th) th.textContent = '从 ' + first.v + ' 到 ' + last.v + '。每条只留一句话和几个标签，细节在代码里。';
+  })();
+
   function toggleCard(card) {
     const open = card.classList.toggle('expanded');
     card.setAttribute('aria-expanded', String(open));
@@ -672,7 +700,7 @@
       <div class="track">
         ${l.items.map(id => {
           const x = byId[id];
-          return `<button class="node" type="button" style="grid-column:${orderIndex[id] + 1}" data-target="${id}" data-tip="${x.v} ${x.name}" aria-label="${x.v} ${x.name}">${x.v}</button>`;
+          return `<button class="node${x.current ? ' current' : ''}" type="button" style="grid-column:${orderIndex[id] + 1}" data-target="${id}" data-tip="${x.v} ${x.name}" aria-label="${x.v} ${x.name}">${x.v}</button>`;
         }).join('')}
       </div>
     </div>`).join('');
@@ -699,8 +727,8 @@
     const ordered = [...VERSIONS].reverse();
     const LANE_KEY = { '内核': 'core', '自检': 'guard', '能力': 'build', '产品': 'product', '设计': 'design' };
     const COLORS = {
-      core: '#8B7CFF', guard: '#5B8DEF', build: '#3FBF7F',
-      product: '#E0A340', design: '#E06AA8'
+      core: '#E0795A', guard: '#D4A017', build: '#8FBF8F',
+      product: '#C49A6C', design: '#C98B9B'
     };
     const lineOf = {};
     LANES.forEach(l => l.items.forEach(id => { lineOf[id] = LANE_KEY[l.label] || 'core'; }));
