@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-27 17:37",
-  "version": "v4.1",
-  "codename": "自愈 · 数据管道自己会修",
-  "memory_count": 1931,
+  "updated": "2026-11-28 23:39",
+  "version": "v4.2",
+  "codename": "照镜子 · 闸先查自己",
+  "memory_count": 1943,
   "hook_count": 23,
   "research_done": 12,
   "research_total": 18,
@@ -11,9 +11,9 @@
   "eval_pass": null,
   "max_depth": 15,
   "heavy_ops": 149,
-  "total_sessions": 107,
-  "skills_count": 89,
+  "total_sessions": 108,
+  "skills_count": 91,
   "guard_rules": 24,
-  "script_count": 159,
-  "ingested_count": 1313
+  "script_count": 160,
+  "ingested_count": 1323
 }
