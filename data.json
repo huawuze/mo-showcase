@@ -1,19 +1,19 @@
 {
-  "updated": "2026-11-28 23:39",
+  "updated": "2026-12-18 10:30",
   "version": "v4.2",
   "codename": "照镜子 · 闸先查自己",
-  "memory_count": 1943,
-  "hook_count": 23,
+  "memory_count": 2806,
+  "hook_count": 24,
   "research_done": 12,
   "research_total": 18,
   "incident_auto": "15/32",
   "eval_total": null,
   "eval_pass": null,
-  "max_depth": 15,
-  "heavy_ops": 149,
-  "total_sessions": 108,
+  "max_depth": 13,
+  "heavy_ops": 477,
+  "total_sessions": 140,
   "skills_count": 91,
   "guard_rules": 24,
-  "script_count": 160,
-  "ingested_count": 1323
+  "script_count": 179,
+  "ingested_count": 2153
 }

@@ -1,5 +1,17 @@
 # mo-showcase 版本历史
 
+## v1.3.0（2026-11-13 · 展陈档案风视觉改版 · 分支 design/v2-artifact · 未推送）
+
+**只改视觉层**（CSS 变量 / 字体 / 卡片样式），功能与内容全部保留：
+
+- **配色**：冷黑 #0A0A0A → 暖黑 #12100D；紫 #8B7CFF → 赤陶 #E0795A；浅色 → 暖纸 #F7F3EA（依据 `ui-learning/reference/case-minimax-h3image-film.md` 的伪实物/档案感）
+- **字体**：标题 → 衬线（Noto Serif SC）；统计数字/日期 → 等宽；品牌区副标 GROWTH MAP · 2026
+- **版本卡**：4px 展陈白框 + 深色卡纸底；圆角 16px → 4px；gap 16 → 24px
+- **左上角修复**：logo 对齐（`display:block` 消基线间隙 + `line-height:1` 消行高偏移）
+- **保留**：25 版本 + 星图 Canvas + 能力地图 + 实时数据面板 + 阅读进度条 + 每版专属动效 + 时代分组
+- **验收**：`fe_taste_lint --mandatory --gate 2` → 11/11；`node --check` 3/3
+- **推送白名单**：无新增文件，`showcase-push.sh` scp/git add 不用改
+
 ## v1.2.0（2026-10-27）
 
 **页面级动效结构 P1 + 版本星座 P2**（不凝拍板「以后按新标准做」，标准已写入 `mo-session-end` §0.3 ③）
