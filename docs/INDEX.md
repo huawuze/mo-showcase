@@ -37,3 +37,10 @@
 maintain → generate → cp → 数据闸 → inject-inline → favicon 内联校验 → scp DaYou → `git push origin main` → `showcase-health-check.sh`
 
 **下一轮** = 下次版本升级 v4.3：changelog 首行 = `VERSIONS[0].v` = data.json version → 加卡 → `showcase-push.sh` → 双端 200
+
+## 四、收项口径（通用 closeout-check 模板项）
+
+本项目为单文件静态展示页（无 db/api/web 模板/ingest/scripts 目录），通用 `closeout-check.py` 模板清单中的
+`docs/HANDOFF-*.md / ARCHITECTURE-ROADMAP.md / ui-spec.md / data-dictionary.md / data-flow.md / rollback-runbook.md`
+**不适用**（不建空文档）。真源以本文件 + `VERSION.md` + `PAGES-DEPLOY.md` + `README.md` + `mo-session-end` §0.3/§0.5 为准；
+验收 = `fe_taste_lint --mandatory --gate 2` 11/11 + `showcase-health-check.sh` ALL OK + 双端 200。
