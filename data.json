@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 10:37",
+  "updated": "2026-12-18 10:48",
   "version": "v4.2",
   "codename": "照镜子 · 闸先查自己",
   "memory_count": 2806,
@@ -10,7 +10,7 @@
   "eval_total": null,
   "eval_pass": null,
   "max_depth": 13,
-  "heavy_ops": 511,
+  "heavy_ops": 541,
   "total_sessions": 140,
   "skills_count": 91,
   "guard_rules": 24,
