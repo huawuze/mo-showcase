@@ -1,5 +1,12 @@
 # mo-showcase 版本历史
 
+## v1.3.1（2026-12-18 · favicon 内联修复 + 展陈档案风新图标）
+
+- **新 `favicon.svg`**：暖黑底 `#1A1714` + 展陈白框 `#EFEAE0` + 赤陶三角 `#E0795A` + 琥珀圆点 `#D4A017`（对齐 v1.3.0 展陈档案风）
+- **根因**：`<link rel="icon" href="favicon.svg?v=4.2">` 相对路径在 DaYou `https://mo.moask.cc/showcase`（无尾斜杠）下解析成域名根 `/favicon.svg` → 404 → 浏览器标签页缩略 logo 空白；GitHub Pages 有尾斜杠 `/mo-showcase/` 才正常
+- **修法**：`inject-inline.py` 把 `favicon.svg` 内联为 `data:image/svg+xml;base64,...`（单源，每次推送重注入）；`showcase-push.sh` 推送前校验内联；`showcase-health-check.sh` 第 3.5 项兜底
+- **验收**：DaYou / GitHub Pages 双端 favicon 内联 + health ALL OK
+
 ## v1.3.0（2026-11-13 · 展陈档案风视觉改版 · 2026-12-18 随 v4.2 合入 main 上线）
 
 **只改视觉层**（CSS 变量 / 字体 / 卡片样式），功能与内容全部保留：
